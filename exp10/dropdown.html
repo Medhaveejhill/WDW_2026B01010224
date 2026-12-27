@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 10 - ShopEase Navbar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Times New Roman", serif;
+        }
+
+        /* Phone and tablet: logo, menu icon and actions in one row */
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #222;
+            color: white;
+            padding: 1rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .menu-toggle {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .menu-icon {
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .menu-toggle:focus-visible + .menu-icon {
+            outline: 2px solid white;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .actions a {
+            font-weight: bold;
+        }
+
+        /* Dropdown is hidden until the icon is clicked */
+        .links {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            order: 1;
+            width: calc(100% + 2rem);
+            margin: 1rem -1rem -1rem;
+            padding: 1.5rem;
+            background-color: #333;
+        }
+
+        .menu-toggle:checked ~ .links {
+            display: flex;
+        }
+
+        /* Desktop: links in the same row, no menu icon */
+        @media (min-width: 1025px) {
+            .menu-toggle,
+            .menu-icon {
+                display: none;
+            }
+
+            .links {
+                display: flex;
+                flex-direction: row;
+                order: 0;
+                width: auto;
+                margin: 0;
+                padding: 0;
+                background-color: transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ShopEase</div>
+
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">☰</label>
+
+        <div class="links">
+            <a href="#Home">Home</a>
+            <a href="#Products">Products</a>
+            <a href="#Categories">Categories</a>
+            <a href="#Deals">Deals</a>
+            <a href="#Contact">Contact</a>
+        </div>
+
+        <div class="actions">
+            <a href="#Cart">Cart 🛒</a>
+            <a href="#Login">Login</a>
+        </div>
+    </nav>
+
+    <main>
+        <h2>Welcome to ShopEase!</h2>
+        <p>Your one-stop destination for all shopping needs.</p>
+    </main>
+</body>
+</html>
